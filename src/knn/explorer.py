@@ -625,14 +625,14 @@ class Explorer:
             wanted = [v for v in f["substructure"] if v != NONE_LABEL]
             ok = sub.isin(wanted).to_numpy()
             if NONE_LABEL in f["substructure"]:
-                ok |= sub.isna().to_numpy()
+                ok = ok | sub.isna().to_numpy()  # not |=: pandas 3 arrays can be read-only
             mask &= ok
         if active("group"):
             grp = self._need(GROUP_COLUMN, "group")
             wanted = [int(v) for v in f["group"] if v != NONE_LABEL]
             ok = grp.isin(wanted).to_numpy(dtype=bool, na_value=False)
             if NONE_LABEL in f["group"]:
-                ok |= grp.isna().to_numpy()
+                ok = ok | grp.isna().to_numpy()  # not |=: pandas 3 arrays can be read-only
             mask &= ok
         if active("quenched") and f["quenched"] != "any":
             q = self._need("quenched", "quenched")
